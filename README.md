@@ -2,7 +2,9 @@
 
 **Your Personal AI That Actually Knows You**
 
-Onigashima is a consumer-friendly distribution platform for personal AI assistants backed by OpenClaw and Momotaro iOS. Enable non-technical users to run their own privacy-first AI system with optional preconfigured hardware.
+Onigashima is a consumer-friendly distribution platform for personal AI assistants backed by OpenClaw and Momotaro iOS. A product line and business area of **ReillyDesignStudio LLC**.
+
+Enable non-technical users to run their own privacy-first AI system with optional preconfigured hardware.
 
 ---
 
@@ -407,6 +409,8 @@ Proprietary — All rights reserved
 
 ---
 
+**Parent Company:** ReillyDesignStudio LLC  
+**Product Line:** Onigashima (Personal AI Suite)  
 **Project Created:** March 11, 2026  
-**Status:** Approved for development  
+**Status:** Phase 0 (Foundation) — GO Decision  
 **Visibility:** Private
