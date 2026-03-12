@@ -1,1 +1,1 @@
-web: node server.js
+web: node ONIGASHIMA_SOLO_BACKEND_STARTER.js
