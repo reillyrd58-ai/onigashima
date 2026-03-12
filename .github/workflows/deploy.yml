@@ -61,21 +61,31 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Deploy to Heroku
-        uses: akhileshns/heroku-deploy@v3.12.12
-        with:
-          heroku_api_key: ${{ secrets.HEROKU_API_KEY }}
-          heroku_app_name: ${{ secrets.HEROKU_APP_NAME }}
-          heroku_email: ${{ secrets.HEROKU_EMAIL }}
-          buildpack: "heroku/nodejs"
+      - name: Deploy to Heroku via Git
+        run: |
+          git remote add heroku https://git.heroku.com/${{ secrets.HEROKU_APP_NAME }}.git
+          git config user.name "GitHub Actions"
+          git config user.email "github-actions@github.com"
+          git push heroku main --force
         env:
-          HD_DB_HOST: ${{ secrets.DB_HOST }}
-          HD_DB_PORT: ${{ secrets.DB_PORT }}
-          HD_DB_USER: ${{ secrets.DB_USER }}
-          HD_DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
-          HD_DB_NAME: ${{ secrets.DB_NAME }}
-          HD_JWT_SECRET: ${{ secrets.JWT_SECRET }}
-          HD_NODE_ENV: production
+          HEROKU_API_KEY: ${{ secrets.HEROKU_API_KEY }}
+
+      - name: Set Heroku Config Vars
+        run: |
+          curl -n -X PATCH https://api.heroku.com/apps/${{ secrets.HEROKU_APP_NAME }}/config-vars \
+            -H "Content-Type: application/json" \
+            -H "Accept: application/vnd.heroku+json; version=3" \
+            -d "{
+              \"DB_HOST\": \"${{ secrets.DB_HOST }}\",
+              \"DB_PORT\": \"${{ secrets.DB_PORT }}\",
+              \"DB_USER\": \"${{ secrets.DB_USER }}\",
+              \"DB_PASSWORD\": \"${{ secrets.DB_PASSWORD }}\",
+              \"DB_NAME\": \"${{ secrets.DB_NAME }}\",
+              \"JWT_SECRET\": \"${{ secrets.JWT_SECRET }}\",
+              \"NODE_ENV\": \"production\"
+            }"
+        env:
+          HEROKU_API_TOKEN: ${{ secrets.HEROKU_API_KEY }}
 
       - name: Notify Slack - Success
         if: success()
