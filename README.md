@@ -1,6 +1,77 @@
 # 🍑 Onigashima - Real-Time Messenger with Backup System
 
-**Status:** Week 5/6 Complete — Production-Ready MVP
+**Status:** ✅ **Week 4 Complete — LIVE IN PRODUCTION** (March 12, 2026)
+
+## 🚀 Live Backend
+
+**Production URL:** https://onigashima-70c03bd9f528.herokuapp.com/
+
+**Health Check:**
+```bash
+curl https://onigashima-70c03bd9f528.herokuapp.com/health
+# Response: {"status":"ok"}
+```
+
+**Infrastructure:**
+- **Backend:** Heroku (Node.js/Express, v4 dyno)
+- **Database:** AWS RDS PostgreSQL 17.6 (onigashima-postgres.cpfkdc948cgc.us-east-1.rds.amazonaws.com)
+- **Storage:** 20GB, Multi-AZ, 30-day backups, encryption enabled
+- **WebSocket:** Ready for real-time messaging
+- **Deployed:** March 12, 2026 @ 5:44 PM EDT
+
+## Deployment
+
+### Quick Start (After Cloning)
+
+```bash
+# 1. Set environment variables
+export DB_HOST=onigashima-postgres.cpfkdc948cgc.us-east-1.rds.amazonaws.com
+export DB_PORT=5432
+export DB_USER=postgres
+export DB_PASSWORD=OnigashimaDB2026!Secure
+export DB_NAME=onigashima
+export JWT_SECRET=<your-jwt-secret>
+export NODE_ENV=production
+
+# 2. Install & run
+npm install
+npm start
+
+# 3. Backend runs on http://localhost:3000
+```
+
+### Production (Heroku)
+
+**Already Deployed:** https://onigashima-70c03bd9f528.herokuapp.com/
+
+**To redeploy:**
+```bash
+export HEROKU_API_KEY=<your-heroku-api-key>
+heroku git:remote -a onigashima
+git push heroku main
+```
+
+**Config variables (already set):**
+- `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` (AWS RDS)
+- `JWT_SECRET` (for auth tokens)
+- `NODE_ENV=production`
+
+### Database (AWS RDS)
+
+**Connection string:**
+```
+postgresql://postgres:OnigashimaDB2026!Secure@onigashima-postgres.cpfkdc948cgc.us-east-1.rds.amazonaws.com:5432/onigashima
+```
+
+**Specs:**
+- Engine: PostgreSQL 17.6
+- Instance: db.t3.small (1GB RAM, 20GB storage)
+- Multi-AZ: Enabled (automatic failover)
+- Backups: 30-day retention
+- Encryption: Enabled (at-rest)
+- Logs: CloudWatch (7-day retention)
+
+---
 
 ## Overview
 
